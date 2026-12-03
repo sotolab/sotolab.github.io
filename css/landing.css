@@ -231,3 +231,28 @@ h2 { font-size: clamp(32px, 4.3vw, 60px); font-weight: 700; line-height: 1.32; }
   .home-educator { margin-top: 28px; }
   .home-page .contact-grid { padding-block: 36px; }
 }
+
+/* The workbench opens the two services; project evidence follows on paper. */
+.home-page .hero, .mentoring-intro { background:#18392f; color:#fffaf0; }
+.home-page .hero-grid { gap:clamp(32px,5vw,86px); padding-block:clamp(32px,5vw,78px); }
+.home-page .hero-copy .eyebrow { color:#d0d7b8; }
+.home-page .hero-description,.mentoring-intro p { color:#e2e8df; }
+.home-page .hero .button-light { background:transparent; border:1px solid #adb9a9; color:#fffaf0; }
+.home-page .hero .button-light:hover { background:#304f42; }
+.home-page .hero-visual { min-height:clamp(320px,32vw,460px); }
+.service-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); column-gap:clamp(40px,7vw,120px); }
+.service-pair article { padding-block:14px; }
+.service-pair h2,.mentor-evidence h2 { margin:0; font-size:clamp(29px,3vw,42px); }
+.service-pair p,.mentor-evidence p { margin:12px 0 18px; max-width:56ch; color:var(--muted); line-height:1.9; }
+.service-pair a,.mentor-evidence a { display:inline-block; padding-block:8px; font-weight:600; font-size:15px; }
+.mentoring-intro .wrap { padding-block:clamp(50px,7vw,100px); }
+.mentoring-intro h1 { margin:0; }
+.mentoring-intro p { margin:20px 0 0; max-width:49ch; line-height:1.85; }
+.mentor-options,.mentor-evidence { padding-block:clamp(32px,5vw,68px); }
+.mentor-evidence { border-top:1px solid var(--rule); }
+@media(max-width:680px){
+  .service-pair { grid-template-columns:1fr; gap:16px; }
+  .service-pair article + article { border-top:1px solid #acb8a8; padding-top:24px; }
+  .home-page .hero-visual { min-height:0; }
+  .home-page .hero .actions { flex-direction:row; gap:8px; }
+}

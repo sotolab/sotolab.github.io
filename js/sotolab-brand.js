@@ -42,8 +42,8 @@
   const records = [...document.querySelectorAll('.s-record')];
   const archive = document.getElementById('archive-results');
   if (records.length && archive) {
-    const categoryLinks = [...document.querySelectorAll('.s-archive-nav a[href^="?category="]')];
-    const categoryLabels = new Map([['all', '전체 활동·경력'], ['career', '주요 경력']]);
+    const categoryLinks = [...document.querySelectorAll('.lab-archive-filter a')];
+    const categoryLabels = new Map(Object.entries({ all: '전체 활동·경력', career: '주요 경력', education: '교육 사례', research: '연구개발', mentoring: '멘토링 사례', product: '개발 서비스', patent: '특허·발명' }));
     categoryLinks.forEach(link => {
       categoryLabels.set(new URL(link.href).searchParams.get('category'), link.textContent);
     });
@@ -82,12 +82,15 @@
   if (form) {
     const fields = document.getElementById('brand-inquiry-fields');
     if (fields) fields.disabled = false;
+    if (new URLSearchParams(location.search).get('type') === 'personal') {
+      form.elements.type.value = '개인 프로젝트 멘토링';
+    }
     const output = document.getElementById('brand-inquiry-summary');
     const status = document.getElementById('brand-copy-status');
     const update = () => {
       const data = new FormData(form);
       const value = key => String(data.get(key) || '').trim() || '협의 희망';
-      output.value = `SotoLAB 교육·강연 및 멘토링 문의\n기관·담당자: ${value('organization')}\n문의 유형: ${value('type')}\n대상·인원: ${value('audience')}\n희망 일정: ${value('schedule')}\n교육 목표·관심 주제: ${value('goal')}`;
+      output.value = `SotoLAB 교육·강연 및 멘토링 문의\n이름 또는 기관·담당자: ${value('organization')}\n문의 유형: ${value('type')}\n대상·인원: ${value('audience')}\n희망 일정: ${value('schedule')}\n수업 목표 또는 프로젝트에서 막힌 점: ${value('goal')}`;
       status.textContent = '';
     };
     form.addEventListener('input', update);

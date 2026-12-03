@@ -24,15 +24,19 @@ test('desktop and mobile scroll motion preserves content and handles hidden tabs
       const visit = name => page.goto(pathToFileURL(path.resolve(__dirname, '..', name)).href);
       await visit('index.html');
       await page.waitForFunction(() => window.motionCalls.length > 0);
-      await page.locator('.hero a[href="#inquiry"]').click();
+      await page.locator('.lab-nav summary').filter({hasText:'멘토링'}).click();
+      await page.locator('.lab-nav a[href="mentoring.html#personal"]').click();
+      await page.locator('#personal a').click();
+      assert.equal(await page.locator('[name=type]').inputValue(), '개인 프로젝트 멘토링');
+      await visit('index.html');
+      await page.locator('#inquiry').scrollIntoViewIfNeeded();
       await page.waitForFunction(() => window.motionCalls.some(call => call.className === 'contact-copy'));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
-      assert.equal(new URL(page.url()).hash, '#inquiry');
       if (width < 500) {
         await page.locator('.s-back-to-top').click();
         await page.waitForFunction(() => scrollY === 0);
       }
-      const landingDownload = page.locator('.hero a[download]');
+      const landingDownload = page.locator('footer a[download]');
       assert.match(await landingDownload.getAttribute('href'), /sotolab-institution-overview\.pdf$/);
       await page.locator('footer nav a[href="brand-kit/guide.html"]').click();
       await page.waitForURL('**/brand-kit/guide.html');

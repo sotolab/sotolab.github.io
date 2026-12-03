@@ -1,0 +1,17 @@
+.lab-header { position:relative; z-index:50; background:#faf9f3; color:#20392b; border-bottom:1px solid #d5d8cf; }
+.lab-nav { width:min(1312px,92%); min-height:74px; margin:auto; display:flex; align-items:center; gap:clamp(14px,3vw,44px); font:600 16px/1.5 "Noto Sans KR","Malgun Gothic",sans-serif; }
+.lab-nav a { color:inherit; text-decoration:none; }
+.lab-nav .lab-logo { margin-right:auto; }
+.lab-logo img { display:block; width:clamp(80px,12vw,145px); height:auto; mix-blend-mode:multiply; }
+.lab-nav details { position:relative; }
+.lab-nav summary { cursor:pointer; list-style:none; padding:13px 0; white-space:nowrap; }
+.lab-nav summary::-webkit-details-marker { display:none; }
+.lab-nav summary::after { content:""; display:inline-block; width:6px; height:6px; margin:0 2px 3px 8px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
+.lab-nav details[open] summary::after { transform:rotate(225deg); margin-bottom:0; }
+.lab-nav ul { position:absolute; top:100%; right:0; width:max-content; min-width:190px; padding:8px; margin:0; background:#faf9f3; color:#20392b; box-shadow:0 9px 25px #172d241c; border:1px solid #c5ccc2; list-style:none; }
+.lab-nav li a { display:block; padding:11px 14px; font-size:15px; }
+.lab-nav li a:hover,.lab-nav li a:focus-visible { background:#e5ebe1; }
+.lab-nav .lab-inquire { padding:10px 15px; background:#20392b; color:white; white-space:nowrap; }
+.lab-skip { position:fixed; z-index:100; top:-120px; background:white; color:#20392b; padding:12px; }
+.lab-skip:focus { top:5px; }
+@media(max-width:600px){.lab-nav {min-height:62px;font-size:14px;gap:12px}.lab-nav details:first-of-type ul{right:-60px}.lab-nav .lab-inquire{padding:10px}}
